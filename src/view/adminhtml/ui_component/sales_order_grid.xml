@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <columns name="sales_order_columns">
+        <column name="ai_source" component="Magento_Ui/js/grid/columns/select" sortOrder="250">
+            <settings>
+                <filter>select</filter>
+                <options class="Infrangible\AiTraffic\Model\Config\Source\Assistant"/>
+                <dataType>select</dataType>
+                <label translate="true">AI Assistant</label>
+                <visible>true</visible>
+            </settings>
+        </column>
+    </columns>
+</listing>

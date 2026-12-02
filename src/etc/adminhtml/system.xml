@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="infrangible_aitraffic" sortOrder="76" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+            <tab>infrangible</tab>
+            <class>separator-top</class>
+            <label>AI Traffic</label>
+            <resource>Infrangible_AiTraffic::config_infrangible_aitraffic</resource>
+            <group id="general" sortOrder="10" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <comment>Counts the visits of AI crawlers and of people who come from ChatGPT, Perplexity, Copilot, Gemini or Claude, and marks their orders. Report: Reports > Marketing > AI Traffic.</comment>
+                <field id="enable" type="select" sortOrder="10" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+                <field id="varnish_pass" type="select" sortOrder="20" translate="label comment" showInDefault="1">
+                    <label>Count Crawlers behind Varnish</label>
+                    <comment>Varnish answers cached pages without Magento, so their crawler visits are not counted. Yes: the VCL that Magento generates sends AI crawlers past the cache to Magento. More load on the server; export the VCL again after the change.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- before the built-in page cache, which answers cached pages in its plugin on the front controller -->
+    <type name="Magento\Framework\App\FrontControllerInterface">
+        <plugin name="infrangible_aitraffic" type="Infrangible\AiTraffic\Plugin\Framework\App\CountCrawler" sortOrder="-100"/>
+    </type>
+</config>

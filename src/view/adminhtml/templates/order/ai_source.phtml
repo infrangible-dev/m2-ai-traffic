@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\AiTraffic\Block\Adminhtml\Order\AiSource;
+use Magento\Framework\Escaper;
+
+/** @var AiSource $block */
+/** @var Escaper $escaper */
+
+$assistantName = $block->getAssistantName();
+
+if ($assistantName === null) {
+    return;
+}
+?>
+<section class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $escaper->escapeHtml(__('AI Assistant')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <?= $escaper->escapeHtml(__('The customer came from %1.', $assistantName)) ?>
+    </div>
+</section>

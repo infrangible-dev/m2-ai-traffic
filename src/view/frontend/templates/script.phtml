@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\AiTraffic\ViewModel\Script;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/** @var Template $block */
+/** @var SecureHtmlRenderer $secureRenderer */
+
+$viewModel = $block->getData('view_model');
+
+if (! $viewModel instanceof Script || ! $viewModel->isEnabled()) {
+    return;
+}
+
+// Recognizes a visit from an AI assistant by the referrer or by utm_source and sends it once to the shop. Plain
+// JavaScript without RequireJS, so that it works in Luma and Hyvä alike; pages from the page cache include it as well.
+// The settings are in an attribute of the script, so the script has no PHP inside.
+$script = <<<'JS'
+{
+    const element = document.getElementById('infrangible-aitraffic-script');
+    const config = JSON.parse(element ? element.getAttribute('data-config') || '{}' : '{}');
+    const values = [];
+    let source = null;
+
+    try {
+        values.push((new URLSearchParams(window.location.search).get('utm_source') || '').toLowerCase());
+
+        if (document.referrer) {
+            values.push(new URL(document.referrer).hostname.toLowerCase());
+        }
+    } catch (e) {
+        // an invalid referrer leaves the utm_source
+    }
+
+    for (const value of values) {
+        if (source || !value) {
+            continue;
+        }
+
+        if ((config.codes || []).indexOf(value) !== -1) {
+            source = value;
+
+            continue;
+        }
+
+        for (const host of Object.keys(config.hosts || {})) {
+            if (!source && (value === host || value.slice(-host.length - 1) === '.' + host)) {
+                source = config.hosts[host];
+            }
+        }
+    }
+
+    if (source && config.url && window.fetch) {
+        const data = new FormData();
+
+        data.append('source', source);
+        window.fetch(config.url, {method: 'POST', body: data, credentials: 'same-origin', keepalive: true})
+            .catch(() => {});
+    }
+}
+JS;
+
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag(
+    'script',
+    ['id' => 'infrangible-aitraffic-script', 'data-config' => $viewModel->getConfigJson()],
+    $script,
+    false
+) ?>

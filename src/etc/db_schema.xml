@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="infrangible_aitraffic" resource="default" engine="innodb" comment="Visits of AI crawlers and from AI assistants per day">
+        <column xsi:type="date" name="day" nullable="false" comment="Day in the Time Zone of the Store View"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store View ID"/>
+        <column xsi:type="varchar" name="kind" length="16" nullable="false" comment="crawler or visit"/>
+        <column xsi:type="varchar" name="source" length="64" nullable="false" comment="User Agent of the Crawler or Code of the Assistant"/>
+        <column xsi:type="varchar" name="page_type" length="16" nullable="false" comment="Page Type"/>
+        <column xsi:type="int" name="hits" unsigned="true" nullable="false" default="0" comment="Number of Visits"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="store_id"/>
+            <column name="kind"/>
+            <column name="source"/>
+            <column name="page_type"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_AITRAFFIC_STORE_ID_STORE_STORE_ID" table="infrangible_aitraffic" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="sales_order" resource="sales">
+        <column xsi:type="varchar" name="ai_source" length="16" nullable="true" comment="AI Assistant the Customer Came From"/>
+    </table>
+    <table name="sales_order_grid" resource="sales">
+        <column xsi:type="varchar" name="ai_source" length="16" nullable="true" comment="AI Assistant the Customer Came From"/>
+        <index referenceId="SALES_ORDER_GRID_AI_SOURCE" indexType="btree">
+            <column name="ai_source"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,138 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\AiTraffic\Block\Adminhtml\Report;
+use Magento\Framework\Escaper;
+
+/** @var Report $block */
+/** @var Escaper $escaper */
+
+$period = $block->getPeriod();
+$assistantRows = $block->getAssistantRows();
+$crawlerRows = $block->getCrawlerRows();
+$pageTypes = $block->getPageTypes();
+?>
+<form class="infrangible-aitraffic-filter" method="get"
+      action="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>">
+    <label for="infrangible-aitraffic-days"><?= $escaper->escapeHtml(__('Period')) ?></label>
+    <select id="infrangible-aitraffic-days" name="days" class="admin__control-select">
+        <?php foreach (Report::PERIODS as $days): ?>
+            <option value="<?= /* @noEscape */ $days ?>"<?= $days === $block->getDays() ? ' selected' : '' ?>>
+                <?= $escaper->escapeHtml(__('Last %1 days', $days)) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <label for="infrangible-aitraffic-store"><?= $escaper->escapeHtml(__('Store View')) ?></label>
+    <select id="infrangible-aitraffic-store" name="store" class="admin__control-select">
+        <option value="0"><?= $escaper->escapeHtml(__('All Store Views')) ?></option>
+        <?php foreach ($block->getStoreNames() as $storeId => $storeName): ?>
+            <option value="<?= /* @noEscape */ $storeId ?>"<?= $storeId === $block->getStoreId() ? ' selected' : '' ?>>
+                <?= $escaper->escapeHtml($storeName) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Show')) ?></button>
+    <span class="infrangible-aitraffic-period">
+        <?= $escaper->escapeHtml(__('%1 to %2', $period['from'], $period['to'])) ?>
+    </span>
+</form>
+
+<?php if (! $block->isEnabled()): ?>
+    <div class="message message-warning">
+        <?= $escaper->escapeHtml(__('Counting is disabled in the default settings.')) ?>
+        <a href="<?= $escaper->escapeUrl($block->getConfigUrl()) ?>"><?= $escaper->escapeHtml(__('Settings')) ?></a>
+    </div>
+<?php endif; ?>
+
+<section class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $escaper->escapeHtml(__('Visitors from AI Assistants')) ?></span>
+    </div>
+    <p>
+        <?= $escaper->escapeHtml(__('Visits through links in AI answers, counted once per session.')) ?>
+        <?= $escaper->escapeHtml(__('Orders without canceled ones, revenue in the base currency.')) ?>
+    </p>
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('AI Assistant')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Visits')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Orders')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Conversion Rate')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Revenue')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($assistantRows as $row): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($row['name']) ?></td>
+                <td><?= (int)$row['visits'] ?></td>
+                <td><?= (int)$row['orders'] ?></td>
+                <td>
+                    <?= $row['visits'] > 0 ?
+                        $escaper->escapeHtml(sprintf('%.1f %%', 100 * $row['orders'] / $row['visits'])) : '–' ?>
+                </td>
+                <td><?= $escaper->escapeHtml($block->formatRevenue($row['revenue'])) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</section>
+
+<section class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $escaper->escapeHtml(__('AI Crawlers')) ?></span>
+    </div>
+    <p>
+        <?= $escaper->escapeHtml(__('Requests of AI crawlers by page type.')) ?>
+        <?= $escaper->escapeHtml(
+            __('Google and Apple use the content of their search engine crawlers for AI, so they are not listed.')
+        ) ?>
+    </p>
+    <?php if ($block->isCrawlerCountIncomplete()): ?>
+        <div class="message message-notice">
+            <?= $escaper->escapeHtml(
+                __('Pages that Varnish answers from its cache do not reach Magento and are not counted.')
+            ) ?>
+            <?= $escaper->escapeHtml(
+                __('The setting "Count Crawlers behind Varnish" sends AI crawlers past the cache.')
+            ) ?>
+            <a href="<?= $escaper->escapeUrl($block->getConfigUrl()) ?>"><?= $escaper->escapeHtml(__('Settings')) ?></a>
+        </div>
+    <?php endif; ?>
+    <?php if ($crawlerRows === []): ?>
+        <p><?= $escaper->escapeHtml(__('No visits of AI crawlers in this period.')) ?></p>
+    <?php else: ?>
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Crawler')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Purpose')) ?></th>
+                <?php foreach ($pageTypes as $label): ?>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml($label) ?></th>
+                <?php endforeach; ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Total')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($crawlerRows as $crawler => $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($crawler) ?></td>
+                    <td><?= $escaper->escapeHtml($block->getGroupLabel($row['group'])) ?></td>
+                    <?php foreach (array_keys($pageTypes) as $pageType): ?>
+                        <td><?= (int)($row['pages'][$pageType] ?? 0) ?></td>
+                    <?php endforeach; ?>
+                    <td><?= (int)$row['total'] ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</section>

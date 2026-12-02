@@ -1,0 +1,29 @@
+{
+    "infrangible_aitraffic": {
+        "column": {
+            "day": true,
+            "store_id": true,
+            "kind": true,
+            "source": true,
+            "page_type": true,
+            "hits": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_AITRAFFIC_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "ai_source": true
+        }
+    },
+    "sales_order_grid": {
+        "column": {
+            "ai_source": true
+        },
+        "index": {
+            "SALES_ORDER_GRID_AI_SOURCE": true
+        }
+    }
+}
