@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+### Fixed
+
+- The conversion rate of the report was always written in English (for example "2.5 %"), next to the revenue in the
+  format of the admin locale. It now has the format of the admin locale as well (for example "2,5 %" in German).
+
 ## 1.0.0
 
 ### Added

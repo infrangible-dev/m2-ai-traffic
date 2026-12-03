@@ -18,6 +18,7 @@ use Infrangible\AiTraffic\Model\Report as ReportModel;
 use Magento\Backend\Block\Template;
 use Magento\Backend\Block\Template\Context;
 use Magento\Directory\Model\Currency;
+use Magento\Framework\Locale\ResolverInterface;
 use Magento\Framework\Phrase;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\PageCache\Model\Config as PageCacheConfig;
@@ -43,6 +44,7 @@ class Report extends Template
      * @param PageCacheConfig $pageCacheConfig
      * @param PriceCurrencyInterface $priceCurrency
      * @param Variables $variables
+     * @param ResolverInterface $localeResolver
      * @param array $data
      * @phpstan-param array<string, mixed> $data
      */
@@ -53,6 +55,7 @@ class Report extends Template
         protected PageCacheConfig $pageCacheConfig,
         protected PriceCurrencyInterface $priceCurrency,
         protected Variables $variables,
+        protected ResolverInterface $localeResolver,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -209,6 +212,29 @@ class Report extends Template
             null,
             is_string($currencyCode) ? $currencyCode : null
         );
+    }
+
+    /**
+     * Returns the share of the visits that led to an order, as percentage in the format of the admin locale.
+     *
+     * @param int $orders
+     * @param int $visits
+     *
+     * @return string "–" without visits
+     */
+    public function formatConversionRate(int $orders, int $visits): string
+    {
+        if ($visits <= 0) {
+            return '–';
+        }
+
+        $formatter = new \NumberFormatter($this->localeResolver->getLocale(), \NumberFormatter::PERCENT);
+        $formatter->setAttribute(\NumberFormatter::MIN_FRACTION_DIGITS, 1);
+        $formatter->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 1);
+
+        $rate = $formatter->format($orders / $visits);
+
+        return is_string($rate) ? $rate : sprintf('%.1f %%', 100 * $orders / $visits);
     }
 
     /**

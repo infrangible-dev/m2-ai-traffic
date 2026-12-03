@@ -76,8 +76,9 @@ $pageTypes = $block->getPageTypes();
                 <td><?= (int)$row['visits'] ?></td>
                 <td><?= (int)$row['orders'] ?></td>
                 <td>
-                    <?= $row['visits'] > 0 ?
-                        $escaper->escapeHtml(sprintf('%.1f %%', 100 * $row['orders'] / $row['visits'])) : '–' ?>
+                    <?= $escaper->escapeHtml(
+                        $block->formatConversionRate((int)$row['orders'], (int)$row['visits'])
+                    ) ?>
                 </td>
                 <td><?= $escaper->escapeHtml($block->formatRevenue($row['revenue'])) ?></td>
             </tr>
