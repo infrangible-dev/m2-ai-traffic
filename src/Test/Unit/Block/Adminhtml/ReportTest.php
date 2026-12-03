@@ -41,9 +41,10 @@ class ReportTest extends TestCase
         $localeResolver = $this->createStub(ResolverInterface::class);
         $localeResolver->method('getLocale')->willReturn($locale);
 
-        $report = (new \ReflectionClass(Report::class))->newInstanceWithoutConstructor();
+        $class = new \ReflectionClass(Report::class);
+        $report = $class->newInstanceWithoutConstructor();
 
-        (fn() => $this->localeResolver = $localeResolver)->call($report);
+        $class->getProperty('localeResolver')->setValue($report, $localeResolver);
 
         return $report;
     }
