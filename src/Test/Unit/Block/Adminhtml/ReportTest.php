@@ -21,6 +21,8 @@ class ReportTest extends TestCase
 {
     /**
      * The conversion rate has the decimal separator of the admin locale, and a dash without visits.
+     *
+     * @throws \ReflectionException
      */
     public function testFormatsTheConversionRateInTheAdminLocale(): void
     {
@@ -35,8 +37,9 @@ class ReportTest extends TestCase
      * @param string $locale
      *
      * @return Report
+     * @throws \ReflectionException
      */
-    private function createReport(string $locale): Report
+    private function createReport(string $locale): object
     {
         $localeResolver = $this->createStub(ResolverInterface::class);
         $localeResolver->method('getLocale')->willReturn($locale);
