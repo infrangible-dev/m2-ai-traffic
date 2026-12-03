@@ -26,6 +26,7 @@
     ],
     "require": {
         "php": ">=8.1",
+        "ext-intl": "*",
         "fewedev/base": "~2.4.3",
         "infrangible/m2-ai-visibility": "~1.1.0",
         "infrangible/m2-foundation": "~3.0.2",
