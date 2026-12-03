@@ -2,7 +2,7 @@
     "name": "infrangible/m2-ai-traffic",
     "description": "Shows what AI brings to the shop: visitors and orders from ChatGPT, Perplexity, Copilot, Gemini and Claude, and the visits of AI crawlers, in a report with conversion rate and revenue.",
     "type": "magento2-module",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "MIT",
     "keywords": [
         "Magento",
@@ -28,7 +28,7 @@
         "php": ">=8.1",
         "ext-intl": "*",
         "fewedev/base": "~2.4.3",
-        "infrangible/m2-ai-visibility": "~1.1.0",
+        "infrangible/m2-ai-visibility": "~1.1.0||~1.2.0",
         "infrangible/m2-foundation": "~3.0.2",
         "magento/framework": "~103.0.6",
         "magento/module-backend": "~102.0.6",

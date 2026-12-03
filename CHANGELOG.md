@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+### Changed
+
+- Works with Infrangible AI Visibility 1.2 as well as 1.1.
+
 ## 1.0.1
 
 ### Fixed

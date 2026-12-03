@@ -63,7 +63,7 @@ Stores > Configuration > Infrangible Solutions > AI Traffic:
 
 - Magento Open Source or Adobe Commerce 2.4.6 or newer
 - PHP 8.1 or newer
-- [Infrangible AI Visibility](https://www.infrangible.dev/modules/ai-visibility) 1.1, installed automatically
+- [Infrangible AI Visibility](https://www.infrangible.dev/modules/ai-visibility) 1.1 or 1.2, installed automatically
 
 ## Installation
 
